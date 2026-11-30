@@ -37,9 +37,4 @@ FaultMgr --> OSAL
 OSAL --> RTOS
 OSAL --> BSP
 
-note right of BSP
-  Covered in detail in
-  "BSP Software Architecture"
-end note
-
 @enduml

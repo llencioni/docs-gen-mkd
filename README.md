@@ -46,7 +46,7 @@ To also regenerate the PNGs from the `.puml` sources (requires Java and a
 [plantuml.jar](https://github.com/plantuml/plantuml/releases)):
 
 ```sh
-PLANTUML_JAR=/path/to/plantuml.jar ./build.sh --regen-diagrams
+PLANTUML_JAR=/tmp/tools/plantuml.jar ./build.sh --regen-diagrams
 ```
 
 Output: `docs/output/embedded-architecture.pdf`.
