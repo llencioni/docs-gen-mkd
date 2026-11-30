@@ -71,16 +71,35 @@ Building the PDF also requires a LaTeX engine (Pandoc uses one, e.g.
 
 Verify with `pandoc --version` and `xelatex --version` after installing.
 
+### Running build.sh on Windows
+
+`build.sh` is a Bash script, not a `.bat`/`.ps1` file, so it won't run
+directly in Command Prompt or PowerShell. Run it from one of:
+
+- **Git Bash**, bundled with [Git for Windows](https://git-scm.com/download/win)
+- **WSL** (Windows Subsystem for Linux)
+
+Both can run `pandoc`/`xelatex` installed on Windows as long as they're on
+`PATH`.
+
 ## Build
 
-Requirements: `pandoc`, a LaTeX engine (e.g. `xelatex` from MacTeX/TeX Live).
+Requirements: `pandoc`, a LaTeX engine providing `xelatex`, and a Bash shell
+(see [Running build.sh on Windows](#running-buildsh-on-windows) above if
+you're not on macOS/Linux).
 
 ```sh
 ./build.sh
 ```
 
-To also regenerate the PNGs from the `.puml` sources (requires Java and a
-[plantuml.jar](https://github.com/plantuml/plantuml/releases)):
+To also regenerate the PNGs from the `.puml` sources, you additionally need
+a Java runtime and a
+[plantuml.jar](https://github.com/plantuml/plantuml/releases) (or a
+`plantuml` command on `PATH`):
+
+- **Windows:** `winget install EclipseAdoptium.Temurin.21.JRE`
+- **macOS:** `brew install openjdk`
+- **Linux (Debian/Ubuntu):** `sudo apt install default-jre`
 
 ```sh
 PLANTUML_JAR=/tmp/tools/plantuml.jar ./build.sh --regen-diagrams
