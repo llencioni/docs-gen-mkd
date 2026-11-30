@@ -1,0 +1,29 @@
+@startuml bsp-block-diagram
+title BSP Layer – Hardware Block Diagram
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam rectangle {
+  BackgroundColor #F2F2F2
+  BorderColor #333333
+}
+
+rectangle "Application / OSAL\n(above BSP)" as APP #E8F0FE
+
+rectangle "BSP / HAL" as BSP {
+  rectangle "GPIO Driver" as GPIO
+  rectangle "UART Driver" as UART
+  rectangle "SPI Driver" as SPI
+  rectangle "I2C Driver" as I2C
+  rectangle "Timer / PWM Driver" as TIMER
+  rectangle "Watchdog Driver" as WDT
+}
+
+rectangle "MCU Peripherals\n(Registers)" as MCU #FFF2CC
+rectangle "External Hardware\n(Sensors, Radio, Flash)" as HW #D9EAD3
+
+APP --> BSP
+BSP --> MCU
+MCU --> HW
+
+@enduml

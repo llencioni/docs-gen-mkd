@@ -53,3 +53,6 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Generated PDF (build artifact — run build.sh to regenerate)
+docs/output/

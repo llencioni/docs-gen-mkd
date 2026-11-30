@@ -1,0 +1,45 @@
+@startuml application-architecture
+title Application Layer – Software Architecture
+
+skinparam componentStyle rectangle
+skinparam backgroundColor white
+skinparam shadowing false
+
+package "Application Layer" {
+  [Application Manager] as AppMgr
+  [Sensor Service] as SensorSvc
+  [Communication Service] as CommSvc
+  [Data Logger] as Logger
+  [Fault Manager] as FaultMgr
+}
+
+package "Middleware" {
+  [RTOS (Scheduler/Queues)] as RTOS
+  [OS Abstraction Layer] as OSAL
+}
+
+package "Board Support Package" {
+  [BSP / HAL] as BSP
+}
+
+AppMgr --> SensorSvc : requests readings
+AppMgr --> CommSvc : publish status
+AppMgr --> FaultMgr : report faults
+SensorSvc --> Logger : log samples
+CommSvc --> Logger : log tx/rx events
+
+AppMgr --> OSAL
+SensorSvc --> OSAL
+CommSvc --> OSAL
+Logger --> OSAL
+FaultMgr --> OSAL
+
+OSAL --> RTOS
+OSAL --> BSP
+
+note right of BSP
+  Covered in detail in
+  "BSP Software Architecture"
+end note
+
+@enduml
