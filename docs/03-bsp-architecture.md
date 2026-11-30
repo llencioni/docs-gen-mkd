@@ -1,13 +1,7 @@
 # BSP Software Architecture
 
 The Board Support Package (BSP) is the layer that isolates the rest of the
-software from the specifics of the MCU and the board it runs on. It exposes
-a stable driver API upward (to the OS Abstraction Layer shown in the
-previous chapter) and talks directly to peripheral registers downward.
-
-Each driver in the BSP wraps exactly one peripheral family and exposes only
-the operations the application actually needs (init, read, write, configure
-interrupt), rather than the full register-level feature set of the MCU.
+software from the specifics of the MCU and the board it runs on.
 
 ## Block diagram
 
@@ -33,6 +27,4 @@ or an export from a CAD/EDA tool).
 ## Porting notes
 
 When moving to a new board revision or MCU, only the BSP layer above should
-need to change. The application layer and OS Abstraction Layer should
-require no modifications, provided the BSP continues to honor its existing
-driver API.
+need to change.
