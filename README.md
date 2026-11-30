@@ -34,6 +34,43 @@ docs/
 build.sh                          # pandoc build command
 ```
 
+## Installing Pandoc
+
+Building the PDF also requires a LaTeX engine (Pandoc uses one, e.g.
+`xelatex`, to typeset the PDF).
+
+### Windows
+
+- **Installer (recommended):** download the `.msi` from the
+  [latest Pandoc release](https://github.com/jgm/pandoc/releases/latest)
+  and run it.
+- **winget:** `winget install --source winget --exact --id JohnMacFarlane.Pandoc`
+- **Chocolatey:** `choco install pandoc`
+- LaTeX engine: install [MiKTeX](https://miktex.org/download) (or
+  `winget install MiKTeX.MiKTeX`) — it fetches missing LaTeX packages
+  on demand the first time you build.
+
+### macOS
+
+- **Homebrew (recommended):** `brew install pandoc`
+- **Installer:** download the `.pkg` from the
+  [latest Pandoc release](https://github.com/jgm/pandoc/releases/latest)
+  and run it.
+- LaTeX engine: `brew install --cask mactex-no-gui` (full MacTeX) or
+  `brew install --cask basictex` (smaller, may need
+  `sudo tlmgr install <package>` for missing LaTeX packages later).
+
+### Linux
+
+- **Debian/Ubuntu:** `sudo apt install pandoc texlive-xetex`
+- **Fedora:** `sudo dnf install pandoc texlive-xetex`
+- **Arch:** `sudo pacman -S pandoc texlive-most`
+- **Latest version (any distro):** download the `.deb`/`.rpm`/`.tar.gz`
+  from the [latest Pandoc release](https://github.com/jgm/pandoc/releases/latest),
+  e.g. `sudo dpkg -i pandoc-*-amd64.deb`
+
+Verify with `pandoc --version` and `xelatex --version` after installing.
+
 ## Build
 
 Requirements: `pandoc`, a LaTeX engine (e.g. `xelatex` from MacTeX/TeX Live).
