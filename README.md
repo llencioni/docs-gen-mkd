@@ -2,7 +2,24 @@
 
 Example project: an embedded software architecture document built entirely
 from Markdown and converted to PDF with [Pandoc](https://pandoc.org) — no
-Word document involved.
+Microsoft Word, no manual copy-pasting of diagrams or screenshots into a
+`.docx`.
+
+Diagrams are either generated from text-based diagram-as-code sources
+(PlantUML) or embedded directly as image files, then pulled together by a
+single build command:
+
+```
+docs/01-title.md                      <- title page + index
+docs/02-application-architecture.md   <- PlantUML diagram
+docs/03-bsp-architecture.md           <- PNG image
+        |
+        v
+      pandoc
+        |
+        v
+docs/output/embedded-architecture.pdf
+```
 
 ## Layout
 

@@ -30,8 +30,6 @@ pandoc \
   --output docs/output/embedded-architecture.pdf \
   --pdf-engine=xelatex \
   --resource-path=docs:docs/images \
-  --toc \
-  --toc-depth=1 \
   -V geometry:margin=1in \
   -V colorlinks=true
 
